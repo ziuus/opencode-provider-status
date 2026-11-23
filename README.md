@@ -4,11 +4,13 @@ OpenCode plugin that checks availability and quota of all AI providers.
 
 ## Features
 
+- **Response time metrics** — tracks and displays roundtrip latency for each available provider
+- **CLI table output** — renders formatted table showing status, quota, response times, and notes
 - **Copilot quota** — remaining percentage and plan info
 - **Ollama** — local daemon health and available models
 - **OpenRouter** — API reachability and model count
 - **Antigravity** — auth plugin registration status
-- **OpenAI** — availability check
+- **OpenAI, Groq & Mistral** — connectivity and response timing
 
 ## Installation
 
@@ -38,7 +40,8 @@ In any OpenCode session, call the `check_providers` tool:
 Check what AI providers are available right now.
 ```
 
-The plugin returns JSON with provider status, quota percentages, and error info.
+The plugin returns JSON (or a rendered table when specifying `format: "table"`) with provider availability, responseTime in milliseconds, quota percentages, and error info.
+
 
 ## Requirements
 
