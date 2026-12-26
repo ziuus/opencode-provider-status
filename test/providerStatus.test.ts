@@ -62,6 +62,7 @@ test("Provider Status & Response Time Metrics", async (t) => {
         name: "nvidia",
         available: true,
         quota_pct: 100,
+        responseTimeMs: 45,
         responseTime: "45ms",
         metadata: { note: "connected, 32 models" },
       },
@@ -88,6 +89,6 @@ test("Provider Status & Response Time Metrics", async (t) => {
     assert.ok(table.includes("45ms"));
     assert.ok(table.includes("🟢 UP"));
     assert.ok(table.includes("🔴 DOWN"));
-    assert.ok(table.includes("Fastest active provider: nvidia (45ms)"));
+    assert.ok(table.includes("Lowest reported probe latency: nvidia (45ms)"));
   });
 });
